@@ -6,15 +6,6 @@
     {{-- ==================== GUEST HOME ==================== --}}
 
     <style>
-        @keyframes cursor-blink {
-            0%, 49% { opacity: 1; }
-            50%, 100% { opacity: 0; }
-        }
-        .cursor-blink {
-            display: inline-block;
-            width: 0.55ch;
-            animation: cursor-blink 1.1s step-end infinite;
-        }
         .terminal-line {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }

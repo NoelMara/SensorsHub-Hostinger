@@ -12,6 +12,8 @@ header('Expires: 0');
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'SensorsHub') - Learn Sensors. Build Projects. Share Ideas.</title>
     <link rel="icon" type="image/png" href="{{ asset('sensorshub_logo.png') }}">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -47,7 +49,7 @@ header('Expires: 0');
             x-transition:leave-start="opacity-100 translate-x-0"
             x-transition:leave-end="opacity-0 translate-x-6"
             class="fixed top-20 right-4 z-[9999] max-w-sm w-full">
-            <div class="flex items-center gap-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-800 rounded-lg shadow p-4">
+            <div class="flex items-center gap-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow p-4">
                 <i class="fas fa-check-circle text-secondary text-base shrink-0"></i>
                 <p class="flex-1 text-sm font-medium text-gray-900 dark:text-white">{{ session('success') }}</p>
                 <button @click="show = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition">
@@ -67,7 +69,7 @@ header('Expires: 0');
             x-transition:leave-start="opacity-100 translate-x-0"
             x-transition:leave-end="opacity-0 translate-x-6"
             class="fixed top-20 right-4 z-[9999] max-w-sm w-full">
-            <div class="flex items-center gap-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-800 rounded-lg shadow p-4">
+            <div class="flex items-center gap-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow p-4">
                 <i class="fas fa-exclamation-circle text-red-500 text-base shrink-0"></i>
                 <p class="flex-1 text-sm font-medium text-gray-900 dark:text-white">{{ session('error') }}</p>
                 <button @click="show = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition">
@@ -263,6 +265,7 @@ header('Expires: 0');
                 <a href="{{ route('shop.index') }}" class="flex items-center gap-3 px-3 py-2 text-base rounded-lg {{ request()->routeIs('shop.*') ? 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white font-medium' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 hover:text-gray-900 dark:hover:text-white' }}"><i class="fas fa-store w-5 text-center shrink-0"></i><span>Shop</span></a>
                 @endif
 
+            <div class="px-3 pt-4 pb-1.5"><span class="text-[10px] font-semibold uppercase tracking-[0.15em] text-gray-400 dark:text-gray-500">Tools</span></div>
             <a href="https://sensors-hub-simulator.vercel.app/" target="_blank" class="flex items-center gap-3 px-3 py-2 text-base rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 hover:text-gray-900 dark:hover:text-white"><i class="fas fa-flask w-5 text-center shrink-0"></i><span>Simulation</span><i class="fas fa-arrow-up-right-from-square text-[10px] ml-auto"></i></a>
         </nav>
 
@@ -898,7 +901,7 @@ header('Expires: 0');
                         </div>
                         <div class="chat-message-wrapper" x-show="msg.role === 'ai'">
                             <div class="chat-ai-avatar">🤖</div>
-                            <div class="chat-ai" x-html="msg.text.replace(/\n/g,'<br>')"></div>
+                            <div class="chat-ai" x-text="msg.text" style="white-space: pre-wrap;"></div>
                         </div>
                     </div>
                 </template>
