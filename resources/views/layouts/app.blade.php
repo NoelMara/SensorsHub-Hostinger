@@ -877,12 +877,13 @@ header('Expires: 0');
     .dark .chat-input-area input:focus { background:#374151; }
     .chat-input-area button {
         width:44px; height:44px; border-radius:50%;
-        background:linear-gradient(135deg,#10B981,#059669); color:white;
-        border:none; cursor:pointer; font-size:15px;
+        background:transparent;
+        border:none; cursor:pointer;
         display:flex; align-items:center; justify-content:center;
-        transition:transform 0.2s, box-shadow 0.2s; flex-shrink:0;
+        transition:transform 0.2s ease, opacity 0.2s ease;
+        flex-shrink:0;
     }
-    .chat-input-area button:hover { transform:scale(1.06); box-shadow:0 4px 14px rgba(16,185,129,0.45); }
+    .chat-input-area button:hover { transform:scale(1.08); }
     .chat-input-area button:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
         .chat-welcome {
         display:flex; flex-direction:column; align-items:center;
@@ -964,7 +965,7 @@ header('Expires: 0');
             <div class="chat-input-area">
                 <input type="text" x-model="input" @keyup.enter="sendMessage()" placeholder="Ask about sensors, Arduino..." :disabled="loading">
                 <button @click="sendMessage()" :disabled="loading">
-                    <i class="fas fa-paper-plane"></i>
+                    <img src="{{ asset('images/ai-mascot/send-icon.png') }}" alt="Send" style="width:40px;height:40px;object-fit:cover;border-radius:50%;">
                 </button>
             </div>
         </div>
