@@ -697,33 +697,40 @@ header('Expires: 0');
         style.textContent = `
             .audio-btn {
                 position:fixed; bottom:16px; right:16px; z-index:9999;
-                background:transparent;
                 width:44px; height:44px; border-radius:50%;
-                color:white; display:flex; align-items:center; justify-content:center;
+                background:#ffffff;
+                border:1px solid rgba(0,0,0,0.06);
+                box-shadow:0 1px 2px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.08);
+                display:flex; align-items:center; justify-content:center;
                 cursor:pointer;
-                filter:drop-shadow(0 2px 8px rgba(0,0,0,0.25)) drop-shadow(0 4px 12px rgba(16,185,129,0.5));
-                opacity:0.55;
-                transition:transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
-                border:none;
+                transition:background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
             }
             .audio-btn:hover, .audio-btn:focus {
-                transform:scale(1.08);
-                opacity:1;
-                filter:drop-shadow(0 10px 28px rgba(16,185,129,0.55));
+                background:rgba(16,185,129,0.08);
+                box-shadow:0 4px 12px rgba(0,0,0,0.12);
+                transform:scale(1.03);
             }
-            .audio-btn.playing { opacity:1; }
-            .audio-btn.muted { opacity:0.4; }
-            .audio-btn.muted:hover { opacity:0.85; }
+            .audio-btn:active { transform:scale(0.97); }
+            .audio-btn.muted { background:#f3f4f6; }
+            .dark .audio-btn {
+                background:#1F2937;
+                border-color:rgba(255,255,255,0.08);
+                box-shadow:0 1px 2px rgba(0,0,0,0.30), 0 2px 8px rgba(0,0,0,0.40);
+            }
+            .dark .audio-btn:hover, .dark .audio-btn:focus {
+                background:rgba(16,185,129,0.16);
+                box-shadow:0 4px 12px rgba(0,0,0,0.50);
+            }
+            .dark .audio-btn.muted { background:#111827; }
             @media (max-width: 640px) {
-                .audio-btn { width:34px; height:34px; bottom:12px; right:12px; }
-                .audio-btn.muted { opacity:0.35; }
+                .audio-btn { width:38px; height:38px; bottom:12px; right:12px; }
             }
         `;
         document.head.appendChild(style);
 
         const btn = document.createElement('button');
         btn.className = 'audio-btn';
-        btn.innerHTML = '<img src="{{ asset('images/ai-mascot/mascot-sound-muted.png') }}" alt="" style="width:40px;height:40px;object-fit:contain;border-radius:50%;">';
+        btn.innerHTML = '<img src="{{ asset('images/ai-mascot/mascot-sound-muted.png') }}" alt="" style="width:32px;height:32px;object-fit:contain;border-radius:50%;">';
         btn.title = "Play Welcome Message";
 
         function startPulse() {
@@ -768,21 +775,30 @@ header('Expires: 0');
     @unless(request()->routeIs('dashboard.classes.quizzes.show') || request()->routeIs('dashboard.classes.quizzes.submit') || request()->routeIs('instructor.classes.quizzes.show'))
     <style>
     
-        .chat-bubble {
+    .chat-bubble {
         position:fixed; bottom:68px; right:16px; z-index:9998;
         width:44px; height:44px; border-radius:50%;
-        background:transparent;
-        color:white; display:flex; align-items:center; justify-content:center;
-        cursor:pointer; font-size:16px;
-        filter:drop-shadow(0 2px 8px rgba(0,0,0,0.25)) drop-shadow(0 4px 12px rgba(16,185,129,0.5));
-        opacity:0.55;
-        transition:transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
-        border:none;
+        background:#ffffff;
+        border:1px solid rgba(0,0,0,0.06);
+        box-shadow:0 1px 2px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.08);
+        display:flex; align-items:center; justify-content:center;
+        cursor:pointer;
+        transition:background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
     }
     .chat-bubble:hover {
-        transform:scale(1.08);
-        opacity:1;
-        filter:drop-shadow(0 10px 28px rgba(16,185,129,0.55));
+        background:rgba(16,185,129,0.08);
+        box-shadow:0 4px 12px rgba(0,0,0,0.12);
+        transform:scale(1.03);
+    }
+    .chat-bubble:active { transform:scale(0.97); }
+    .dark .chat-bubble {
+        background:#1F2937;
+        border-color:rgba(255,255,255,0.08);
+        box-shadow:0 1px 2px rgba(0,0,0,0.30), 0 2px 8px rgba(0,0,0,0.40);
+    }
+    .dark .chat-bubble:hover {
+        background:rgba(16,185,129,0.16);
+        box-shadow:0 4px 12px rgba(0,0,0,0.50);
     }
 
     .chat-window {
@@ -877,14 +893,29 @@ header('Expires: 0');
     .dark .chat-input-area input:focus { background:#374151; }
     .chat-input-area button {
         width:44px; height:44px; border-radius:50%;
-        background:transparent;
-        border:none; cursor:pointer;
+        background:#ffffff;
+        border:1px solid rgba(0,0,0,0.06);
+        box-shadow:0 1px 2px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.08);
         display:flex; align-items:center; justify-content:center;
-        transition:transform 0.2s ease, opacity 0.2s ease;
-        flex-shrink:0;
+        cursor:pointer; flex-shrink:0;
+        transition:background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
     }
-    .chat-input-area button:hover { transform:scale(1.08); }
-    .chat-input-area button:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+    .chat-input-area button:hover {
+        background:rgba(16,185,129,0.08);
+        box-shadow:0 4px 12px rgba(0,0,0,0.12);
+        transform:scale(1.03);
+    }
+    .chat-input-area button:active { transform:scale(0.97); }
+    .chat-input-area button:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
+    .dark .chat-input-area button {
+        background:#1F2937;
+        border-color:rgba(255,255,255,0.08);
+        box-shadow:0 1px 2px rgba(0,0,0,0.30), 0 2px 8px rgba(0,0,0,0.40);
+    }
+    .dark .chat-input-area button:hover {
+        background:rgba(16,185,129,0.16);
+        box-shadow:0 4px 12px rgba(0,0,0,0.50);
+    }
         .chat-welcome {
         display:flex; flex-direction:column; align-items:center;
         gap:6px; padding:8px 12px 16px; text-align:center;
@@ -917,8 +948,8 @@ header('Expires: 0');
 
     <div x-data="chatBot()">
         <div class="chat-bubble" @click="open = !open">
-            <span x-show="!open"><img src="{{ asset('images/ai-mascot/mascot-avatar.png') }}" alt="AI" style="width:40px;height:40px;object-fit:contain;border-radius:50%;"></span>
-            <span x-show="open"><img src="{{ asset('images/ai-mascot/mascot-exit.png') }}" alt="Close" style="width:40px;height:40px;object-fit:contain;border-radius:50%;"></span>
+            <span x-show="!open"><img src="{{ asset('images/ai-mascot/mascot-avatar.png') }}" alt="AI" style="width:32px;height:32px;object-fit:contain;border-radius:50%;"></span>
+            <span x-show="open"><img src="{{ asset('images/ai-mascot/mascot-exit.png') }}" alt="Close" style="width:32px;height:32px;object-fit:contain;border-radius:50%;"> </span>
         </div>
         <div class="chat-window" x-show="open" x-transition.opacity.scale.origin.bottom.duration.200>
             <div class="chat-header">
@@ -965,7 +996,7 @@ header('Expires: 0');
             <div class="chat-input-area">
                 <input type="text" x-model="input" @keyup.enter="sendMessage()" placeholder="Ask about sensors, Arduino..." :disabled="loading">
                 <button @click="sendMessage()" :disabled="loading">
-                    <img src="{{ asset('images/ai-mascot/send-icon.png') }}" alt="Send" style="width:40px;height:40px;object-fit:cover;border-radius:50%;">
+                    <img src="{{ asset('images/ai-mascot/send-icon.png') }}" alt="Send" style="width:32px;height:32px;object-fit:cover;border-radius:50%;">
                 </button>
             </div>
         </div>
