@@ -723,7 +723,7 @@ header('Expires: 0');
             }
             .dark .audio-btn.muted { background:#111827; }
             @media (max-width: 640px) {
-                .audio-btn { width:38px; height:38px; bottom:12px; right:12px; }
+                .audio-btn { width:42px; height:42px; bottom:12px; right:12px; }
             }
         `;
         document.head.appendChild(style);
